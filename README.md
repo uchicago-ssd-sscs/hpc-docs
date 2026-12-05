@@ -1,6 +1,6 @@
 # SSCS 6045 Cluster Documentation
 
-This repository contains the source for the **SSCS 6045 Cluster** documentation site, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/), for students, researchers and other stakeholders. The site is hosted on GitHub Pages and is accessible at: **[`https://uchicago-ssd-sscs.github.io/hpc-docs`](https://uchicago-ssd-sscs.github.io/hpc-docs)**
+This repository contains the source for the **SSCS 6045 Cluster** documentation site, built with [Zensical](https://zensical.org/), for students, researchers and other stakeholders. The site is hosted on GitHub Pages and is accessible at: **[`https://docs.ssd.uchicago.edu`](https://docs.ssd.uchicago.edu)**
 
 ## Repository Structure
 
@@ -17,7 +17,7 @@ hpc-docs/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml  # GitHub Actions deployment workflow
-├── mkdocs.yml          # MkDocs configuration
+├── mkdocs.yml          # Zensical configuration (MkDocs-compatible)
 ├── requirements.txt    # Python dependencies
 └── README.md
 ```
@@ -33,7 +33,7 @@ hpc-docs/
 
 ### Prerequisites
 
-- Python 3.x
+- Python 3.14
 - pip
 
 ### Installation
@@ -45,10 +45,10 @@ cd hpc-docs
 
 # Create virtualenv
 pip install virtualenv
-virtualenv my-venv
+virtualenv venv
 
 # Activate virtual environment
-source my-venv/bin/activate
+source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -57,7 +57,7 @@ pip install -r requirements.txt
 ### Running Locally
 
 ```bash
-mkdocs serve --livereload
+zensical serve
 ```
 
 The site will be available at `http://127.0.0.1:8000`. Changes to markdown files are reflected live in the browser.
@@ -99,7 +99,9 @@ The site is deployed automatically via **GitHub Actions** on every push to `main
 1. Checks out the repository
 2. Sets up Python
 3. Installs dependencies from `requirements.txt`
-4. Runs `mkdocs gh-deploy --force` to build and push the site to the `gh-pages` branch
+4. Builds the site using `zensical build --clean --strict`
+5. Validates the custom domain configuration
+6. Publishes the generated site to the `gh-pages` branch using `ghp-import`
 
 The workflow file is located at `.github/workflows/deploy.yml`.
 
@@ -109,4 +111,4 @@ The workflow file is located at `.github/workflows/deploy.yml`.
 
 1. Create a new `.md` file under the appropriate `docs/` subdirectory.
 2. Register the page in `mkdocs.yml` under the `nav` section.
-3. Run `mkdocs serve` locally to preview before opening a PR.
+3. Run `zensical serve` locally to preview before opening a PR.
