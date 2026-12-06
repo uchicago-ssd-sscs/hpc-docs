@@ -20,7 +20,7 @@ click==8.5.0
     # via mkdocs
 colorama==0.4.6
     # via mkdocs-material
-filelock==4.2.7
+filelock==4.3.0
     # via cachecontrol
 ghp-import==2.1.0
     # via mkdocs
