@@ -200,3 +200,8 @@ pre, code, .md-nav, .md-header {
 .md-content img {
   border-radius: 8px;
 }
+
+/* Remove unused repository placeholder from Zensical header */
+.md-header__source {
+  display: none;
+}

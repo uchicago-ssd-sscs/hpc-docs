@@ -47,6 +47,7 @@ nav:
 
 theme:
   name: material
+  variant: classic
   logo: assets/icons/icon.png
   favicon: assets/icons/icon.ico
   custom_dir: docs/overrides

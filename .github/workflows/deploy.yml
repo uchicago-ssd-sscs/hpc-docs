@@ -1,29 +1,44 @@
-name: Deploy HPC MkDocs site
+name: Deploy HPC Zensical site
 
 on:
   push:
     branches:
       - main
 
-jobs:
+permissions:
+  contents: write
 
-  # ── Deploy (runs on main push) ────────────────────────────────
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
   deploy:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: "3.x"
+          python-version: "3.14"
 
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Build site
+        run: zensical build --clean --strict
+
+      - name: Validate custom domain
+        run: test "$(cat site/CNAME)" = "docs.ssd.uchicago.edu"
+
       - name: Deploy site
-        run: mkdocs gh-deploy --force
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages:refs/heads/gh-pages
+          ghp-import -n -p -r origin -b gh-pages site
