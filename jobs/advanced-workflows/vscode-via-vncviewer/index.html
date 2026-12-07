@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -11,6 +13,19 @@
         <link rel="canonical" href="https://docs.ssd.uchicago.edu/jobs/advanced-workflows/vscode-via-vncviewer/">
       
       
+        
+          
+            <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../feed_rss_created.xml">
+            <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../feed_rss_updated.xml">
+          
+          
+            <link rel="alternate" type="application/feed+json" title="JSON feed" href="../../../feed_json_created.json">
+            <link rel="alternate" type="application/feed+json" title="JSON feed of updated content" href="../../../feed_json_updated.json">
+          
+        
+      
+      
+      
         <link rel="prev" href="../jupyter-notebook-via-vs-code/">
       
       
@@ -20,11 +35,8 @@
         
       
       
-        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../feed_rss_created.xml">
-        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../feed_rss_updated.xml">
-      
       <link rel="icon" href="../../../assets/icons/icon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -32,10 +44,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -49,7 +67,7 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
@@ -58,7 +76,7 @@
     
       <link rel="stylesheet" href="../../../assets/stylesheets/footer.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -79,14 +97,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#vscode-via-vnc-viewer" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -99,12 +114,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="SSCS New Cluster" class="md-header__button md-logo" aria-label="SSCS New Cluster" data-md-component="logo">
       
-  <img src="../../../assets/icons/icon.png" alt="logo">
+  <img src="../../../assets/icons/icon.png" alt="SSCS New Cluster">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -159,42 +175,18 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
 </header>
@@ -218,9 +210,6 @@
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home
 
       </a>
@@ -234,13 +223,25 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../getting-started/connect-to-vpn/" class="md-tabs__link">
           
-  
-  
-    
   
   Getting Started
 
@@ -256,13 +257,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../hardware/cluster-partitions/" class="md-tabs__link">
           
-  
-  
-    
   
   Cluster Info
 
@@ -280,13 +287,29 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../overview/" class="md-tabs__link">
           
-  
-  
-    
   
   Running Jobs
 
@@ -302,13 +325,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../software/overview/" class="md-tabs__link">
           
-  
-  
-    
   
   Software
 
@@ -324,13 +355,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../storage/storage-locations/" class="md-tabs__link">
           
-  
-  
-    
   
   Storage
 
@@ -346,13 +385,21 @@
   
   
     
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../globus/overview/" class="md-tabs__link">
           
-  
-  
-    
   
   Globus
 
@@ -368,13 +415,19 @@
   
   
     
+      
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../policies/acceptable-use/" class="md-tabs__link">
           
-  
-  
-    
   
   Policies
 
@@ -393,9 +446,6 @@
       <a href="../../../frequently-asked-questions/" class="md-tabs__link">
         
   
-  
-    
-  
   FAQs
 
       </a>
@@ -409,13 +459,23 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../blog/" class="md-tabs__link">
           
-  
-  
-    
   
   Announcements
 
@@ -449,7 +509,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="SSCS New Cluster" class="md-nav__button md-logo" aria-label="SSCS New Cluster" data-md-component="logo">
       
-  <img src="../../../assets/icons/icon.png" alt="logo">
+  <img src="../../../assets/icons/icon.png" alt="SSCS New Cluster">
 
     </a>
     SSCS New Cluster
@@ -471,8 +531,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -524,8 +583,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -535,19 +593,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Getting Started
-  
+  Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -560,8 +618,7 @@
   <span class="md-ellipsis">
     
   
-    Connecting to CVPN
-  
+  Connecting to CVPN
 
     
   </span>
@@ -572,10 +629,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -588,8 +645,7 @@
   <span class="md-ellipsis">
     
   
-    Accessing Cluster
-  
+  Accessing Cluster
 
     
   </span>
@@ -600,10 +656,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -616,8 +672,7 @@
   <span class="md-ellipsis">
     
   
-    Transferring Data
-  
+  Transferring Data
 
     
   </span>
@@ -628,10 +683,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -644,8 +699,7 @@
   <span class="md-ellipsis">
     
   
-    Basics of HPC Cluster
-  
+  Basics of HPC Cluster
 
     
   </span>
@@ -656,10 +710,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -672,8 +726,7 @@
   <span class="md-ellipsis">
     
   
-    Basics of SLURM
-  
+  Basics of SLURM
 
     
   </span>
@@ -684,10 +737,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -727,8 +781,7 @@
   <span class="md-ellipsis">
     
   
-    Cluster Info
-  
+  Cluster Info
 
     
   </span>
@@ -738,19 +791,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Cluster Info
-  
+  Cluster Info
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -763,8 +816,7 @@
   <span class="md-ellipsis">
     
   
-    Cluster Partitions
-  
+  Cluster Partitions
 
     
   </span>
@@ -775,10 +827,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -791,8 +843,7 @@
   <span class="md-ellipsis">
     
   
-    Cluster Hardware
-  
+  Cluster Hardware
 
     
   </span>
@@ -803,10 +854,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -861,8 +913,7 @@
   <span class="md-ellipsis">
     
   
-    Running Jobs
-  
+  Running Jobs
 
     
   </span>
@@ -872,19 +923,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Running Jobs
-  
+  Running Jobs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -897,8 +948,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -909,10 +959,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -925,8 +975,7 @@
   <span class="md-ellipsis">
     
   
-    Submitting Jobs
-  
+  Submitting Jobs
 
     
   </span>
@@ -937,10 +986,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -953,8 +1002,7 @@
   <span class="md-ellipsis">
     
   
-    Command Line Options
-  
+  Command Line Options
 
     
   </span>
@@ -965,10 +1013,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -981,8 +1029,7 @@
   <span class="md-ellipsis">
     
   
-    Creating First Sbatch Script
-  
+  Creating First Sbatch Script
 
     
   </span>
@@ -993,10 +1040,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1009,8 +1056,7 @@
   <span class="md-ellipsis">
     
   
-    Monitoring Jobs
-  
+  Monitoring Jobs
 
     
   </span>
@@ -1021,10 +1067,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1037,8 +1083,7 @@
   <span class="md-ellipsis">
     
   
-    Common Workflows
-  
+  Common Workflows
 
     
   </span>
@@ -1049,10 +1094,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1089,8 +1134,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced Workflows
-  
+  Advanced Workflows
 
     
   </span>
@@ -1100,19 +1144,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Advanced Workflows
-  
+  Advanced Workflows
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1125,8 +1169,7 @@
   <span class="md-ellipsis">
     
   
-    Ollama Guide
-  
+  Ollama Guide
 
     
   </span>
@@ -1137,10 +1180,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1153,8 +1196,7 @@
   <span class="md-ellipsis">
     
   
-    Jupyter via VSCode Guide
-  
+  Jupyter via VSCode Guide
 
     
   </span>
@@ -1165,10 +1207,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1177,7 +1219,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1190,8 +1234,7 @@
   <span class="md-ellipsis">
     
   
-    VSCode via VNCViewer
-  
+  VSCode via VNCViewer
 
     
   </span>
@@ -1201,15 +1244,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    VSCode via VNCViewer
-  
+  VSCode via VNCViewer
 
     
   </span>
@@ -1220,7 +1262,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1229,16 +1272,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -1247,9 +1290,9 @@
         <li class="md-nav__item">
   <a href="#steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Steps
-      
+      </span>
     </span>
   </a>
   
@@ -1259,9 +1302,9 @@
           <li class="md-nav__item">
   <a href="#step-1-connect-to-the-cluster-via-vnc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 1: Connect to the Cluster via VNC
-      
+      </span>
     </span>
   </a>
   
@@ -1270,9 +1313,9 @@
           <li class="md-nav__item">
   <a href="#step-2-launch-vs-code-from-the-applications-menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 2: Launch VS Code from the Applications Menu
-      
+      </span>
     </span>
   </a>
   
@@ -1281,9 +1324,9 @@
           <li class="md-nav__item">
   <a href="#step-3-select-a-partition-and-allocate-resources" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 3: Select a Partition and Allocate Resources
-      
+      </span>
     </span>
   </a>
   
@@ -1292,9 +1335,9 @@
           <li class="md-nav__item">
   <a href="#step-4-launch-and-access-vs-code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 4: Launch and Access VS Code
-      
+      </span>
     </span>
   </a>
   
@@ -1303,9 +1346,9 @@
           <li class="md-nav__item">
   <a href="#step-5-keep-the-terminal-open" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 5: Keep the Terminal Open
-      
+      </span>
     </span>
   </a>
   
@@ -1319,9 +1362,9 @@
         <li class="md-nav__item">
   <a href="#ending-your-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ending Your Session
-      
+      </span>
     </span>
   </a>
   
@@ -1334,18 +1377,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1387,8 +1432,7 @@
   <span class="md-ellipsis">
     
   
-    Software
-  
+  Software
 
     
   </span>
@@ -1398,19 +1442,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Software
-  
+  Software
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1423,8 +1467,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1435,10 +1478,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1451,8 +1494,7 @@
   <span class="md-ellipsis">
     
   
-    Modules
-  
+  Modules
 
     
   </span>
@@ -1463,10 +1505,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1479,8 +1521,7 @@
   <span class="md-ellipsis">
     
   
-    Conda Environment
-  
+  Conda Environment
 
     
   </span>
@@ -1491,10 +1532,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1536,8 +1578,7 @@
   <span class="md-ellipsis">
     
   
-    Storage
-  
+  Storage
 
     
   </span>
@@ -1547,19 +1588,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Storage
-  
+  Storage
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1572,8 +1613,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Locations
-  
+  Storage Locations
 
     
   </span>
@@ -1584,10 +1624,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1600,8 +1640,7 @@
   <span class="md-ellipsis">
     
   
-    Directory Structure
-  
+  Directory Structure
 
     
   </span>
@@ -1612,10 +1651,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1628,8 +1667,7 @@
   <span class="md-ellipsis">
     
   
-    Mapping Directions
-  
+  Mapping Directions
 
     
   </span>
@@ -1640,10 +1678,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1685,8 +1724,7 @@
   <span class="md-ellipsis">
     
   
-    Globus
-  
+  Globus
 
     
   </span>
@@ -1696,19 +1734,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Globus
-  
+  Globus
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1721,8 +1759,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -1733,10 +1770,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1749,8 +1786,7 @@
   <span class="md-ellipsis">
     
   
-    Logging In to Globus
-  
+  Logging In to Globus
 
     
   </span>
@@ -1761,10 +1797,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1777,8 +1813,7 @@
   <span class="md-ellipsis">
     
   
-    File Transfer with Globus
-  
+  File Transfer with Globus
 
     
   </span>
@@ -1789,10 +1824,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1832,8 +1868,7 @@
   <span class="md-ellipsis">
     
   
-    Policies
-  
+  Policies
 
     
   </span>
@@ -1843,19 +1878,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Policies
-  
+  Policies
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1868,8 +1903,7 @@
   <span class="md-ellipsis">
     
   
-    Acceptable Use
-  
+  Acceptable Use
 
     
   </span>
@@ -1880,10 +1914,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1896,8 +1930,7 @@
   <span class="md-ellipsis">
     
   
-    AI & LLMs
-  
+  AI & LLMs
 
     
   </span>
@@ -1908,10 +1941,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1931,8 +1965,7 @@
   <span class="md-ellipsis">
     
   
-    FAQs
-  
+  FAQs
 
     
   </span>
@@ -1983,8 +2016,7 @@
   <span class="md-ellipsis">
     
   
-    Announcements
-  
+  Announcements
 
     
   </span>
@@ -2000,21 +2032,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Announcements
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Announcements
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -2057,8 +2089,7 @@
   <span class="md-ellipsis">
     
   
-    Archive
-  
+  Archive
 
     
   </span>
@@ -2068,23 +2099,21 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Archive
-  
+  Archive
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2095,8 +2124,7 @@
   <span class="md-ellipsis">
     
   
-    Oct 2026
-  
+  Oct 2026
 
     
   </span>
@@ -2107,14 +2135,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2125,8 +2151,7 @@
   <span class="md-ellipsis">
     
   
-    Sep 2026
-  
+  Sep 2026
 
     
   </span>
@@ -2137,14 +2162,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2155,8 +2178,7 @@
   <span class="md-ellipsis">
     
   
-    Aug 2026
-  
+  Aug 2026
 
     
   </span>
@@ -2167,14 +2189,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2185,8 +2205,7 @@
   <span class="md-ellipsis">
     
   
-    Jul 2026
-  
+  Jul 2026
 
     
   </span>
@@ -2197,14 +2216,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2215,8 +2232,7 @@
   <span class="md-ellipsis">
     
   
-    Jun 2026
-  
+  Jun 2026
 
     
   </span>
@@ -2227,14 +2243,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2245,8 +2259,7 @@
   <span class="md-ellipsis">
     
   
-    May 2026
-  
+  May 2026
 
     
   </span>
@@ -2257,14 +2270,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2275,8 +2286,7 @@
   <span class="md-ellipsis">
     
   
-    Mar 2026
-  
+  Mar 2026
 
     
   </span>
@@ -2287,18 +2297,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2331,8 +2342,7 @@
   <span class="md-ellipsis">
     
   
-    Category
-  
+  Category
 
     
   </span>
@@ -2342,23 +2352,21 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Category
-  
+  Category
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2369,8 +2377,7 @@
   <span class="md-ellipsis">
     
   
-    Infrastructure
-  
+  Infrastructure
 
     
   </span>
@@ -2381,14 +2388,12 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-  
-    
   
   
     <li class="md-nav__item">
@@ -2399,8 +2404,7 @@
   <span class="md-ellipsis">
     
   
-    Maintenance
-  
+  Maintenance
 
     
   </span>
@@ -2411,18 +2415,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2438,10 +2444,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -2450,16 +2458,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#prerequisites" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Prerequisites
-      
+      </span>
     </span>
   </a>
   
@@ -2468,9 +2476,9 @@
         <li class="md-nav__item">
   <a href="#steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Steps
-      
+      </span>
     </span>
   </a>
   
@@ -2480,9 +2488,9 @@
           <li class="md-nav__item">
   <a href="#step-1-connect-to-the-cluster-via-vnc" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 1: Connect to the Cluster via VNC
-      
+      </span>
     </span>
   </a>
   
@@ -2491,9 +2499,9 @@
           <li class="md-nav__item">
   <a href="#step-2-launch-vs-code-from-the-applications-menu" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 2: Launch VS Code from the Applications Menu
-      
+      </span>
     </span>
   </a>
   
@@ -2502,9 +2510,9 @@
           <li class="md-nav__item">
   <a href="#step-3-select-a-partition-and-allocate-resources" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 3: Select a Partition and Allocate Resources
-      
+      </span>
     </span>
   </a>
   
@@ -2513,9 +2521,9 @@
           <li class="md-nav__item">
   <a href="#step-4-launch-and-access-vs-code" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 4: Launch and Access VS Code
-      
+      </span>
     </span>
   </a>
   
@@ -2524,9 +2532,9 @@
           <li class="md-nav__item">
   <a href="#step-5-keep-the-terminal-open" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Step 5: Keep the Terminal Open
-      
+      </span>
     </span>
   </a>
   
@@ -2540,9 +2548,9 @@
         <li class="md-nav__item">
   <a href="#ending-your-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Ending Your Session
-      
+      </span>
     </span>
   </a>
   
@@ -2560,24 +2568,24 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
 
 <h1 id="vscode-via-vnc-viewer">VSCode via VNC Viewer<a class="headerlink" href="#vscode-via-vnc-viewer" title="Permanent link">#</a></h1>
 <p>This guide walks you through launching a VS Code session on the SSCS cluster using a VNC connection.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">#</a></h2>
 <p><strong>VNC Viewer installed and connected to the cluster login node</strong>. </p>
-<p>If you have not yet set up VNC Viewer or connected to the login node, refer to the <a href="../../../getting-started/accessing-the-cluster/#graphical-access-realvnc">VNC Viewer Setup Guide</a> before proceeding.</p>
+<p>If you have not yet set up VNC Viewer or connected to the login node, refer to the <a href=".././../../getting-started/accessing-the-cluster/#graphical-access-realvnc">VNC Viewer Setup Guide</a> before proceeding.</p>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">#</a></h2>
 <h3 id="step-1-connect-to-the-cluster-via-vnc">Step 1: Connect to the Cluster via VNC<a class="headerlink" href="#step-1-connect-to-the-cluster-via-vnc" title="Permanent link">#</a></h3>
-<p>Connect to CVPN (if off-campus) and open your VNC Viewer session to the cluster login node. Refer to the <a href="../../../getting-started/accessing-the-cluster/">Accessing the Cluster</a> and <a href="../../../getting-started/accessing-the-cluster/#graphical-access-realvnc">VNC Viewer Setup</a> guides for detailed instructions.</p>
+<p>Connect to CVPN (if off-campus) and open your VNC Viewer session to the cluster login node. Refer to the <a href=".././../../getting-started/accessing-the-cluster/">Accessing the Cluster</a> and <a href=".././../../getting-started/accessing-the-cluster/#graphical-access-realvnc">VNC Viewer Setup</a> guides for detailed instructions.</p>
 <h3 id="step-2-launch-vs-code-from-the-applications-menu">Step 2: Launch VS Code from the Applications Menu<a class="headerlink" href="#step-2-launch-vs-code-from-the-applications-menu" title="Permanent link">#</a></h3>
 <p>Once connected via VNC, click on <strong>Applications</strong> in the top-left menu bar.
 Navigate to <strong>Job Launchers</strong> and select <strong>vscode</strong> from the list.</p>
-<p><img alt="Applications Menu" src="../../../assets/images/s1-vsviavnc.png" /></p>
-<p><img alt="Job Launchers Menu" src="../../../assets/images/s2-vsviavnc.png" /></p>
+<p><img alt="Applications Menu" src=".././../../assets/images/s1-vsviavnc.png" /></p>
+<p><img alt="Job Launchers Menu" src=".././../../assets/images/s2-vsviavnc.png" /></p>
 <h3 id="step-3-select-a-partition-and-allocate-resources">Step 3: Select a Partition and Allocate Resources<a class="headerlink" href="#step-3-select-a-partition-and-allocate-resources" title="Permanent link">#</a></h3>
 <p>A <strong>MATE Terminal</strong> window will open and load the <code>code-server</code> module automatically.
 You will be prompted to configure your job resources:</p>
@@ -2588,17 +2596,17 @@ You will be prompted to configure your job resources:</p>
 <p class="admonition-title">GPU Node Access</p>
 <p>GPU nodes are allocated based on research use case. If your workflow requires GPU resources, contact the Cluster Support team at <a href="mailto:ssc-server-support@lists.uchicago.edu">ssc-server-support@lists.uchicago.edu</a> before submitting jobs to a GPU partition. The team will review your use case and configure the appropriate QoS options for your account.</p>
 </div>
-<p><img alt="Partition and Resource Selection" src="../../../assets/images/s3-vsviavnc.png" /></p>
+<p><img alt="Partition and Resource Selection" src=".././../../assets/images/s3-vsviavnc.png" /></p>
 </li>
 <li>
 <p><strong>Select number of CPU cores and GiBs of RAM</strong></p>
-<p><img alt="Resource Allocation" src="../../../assets/images/s4-vsviavnc.png" /></p>
+<p><img alt="Resource Allocation" src=".././../../assets/images/s4-vsviavnc.png" /></p>
 </li>
 </ol>
 <h3 id="step-4-launch-and-access-vs-code">Step 4: Launch and Access VS Code<a class="headerlink" href="#step-4-launch-and-access-vs-code" title="Permanent link">#</a></h3>
 <p>Once resources are allocated, the terminal will display your <strong>Job Information</strong> 
 along with a URL and a password to access VS Code.</p>
-<p><img alt="Job Information and URL" src="../../../assets/images/s5-vsviavnc.png" /></p>
+<p><img alt="Job Information and URL" src=".././../../assets/images/s5-vsviavnc.png" /></p>
 <p>To access VS Code:</p>
 <ol>
 <li><strong>Ctrl+Click</strong> the URL displayed in the terminal, or copy and paste it into 
@@ -2606,16 +2614,16 @@ the Firefox browser inside your VNC session.</li>
 <li>
 <p>If prompted with a <strong>security warning</strong> about a self-signed certificate, click 
 <strong>Advanced</strong> and then <strong>Accept the Risk and Continue</strong>.</p>
-<p><img alt="Security Warning" src="../../../assets/images/s6-vsviavnc.png" /></p>
+<p><img alt="Security Warning" src=".././../../assets/images/s6-vsviavnc.png" /></p>
 </li>
 <li>
 <p>Enter the <strong>password</strong> displayed in the terminal when prompted.</p>
-<p><img alt="Password Prompt" src="../../../assets/images/s7-vsviavnc.png" /></p>
+<p><img alt="Password Prompt" src=".././../../assets/images/s7-vsviavnc.png" /></p>
 </li>
 <li>
 <p>If asked whether to trust the authors of files in the folder, click 
 <strong>Yes, I trust the authors</strong>.</p>
-<p><img alt="Trust Authors" src="../../../assets/images/s8-vsviavnc.png" /></p>
+<p><img alt="Trust Authors" src=".././../../assets/images/s8-vsviavnc.png" /></p>
 </li>
 </ol>
 <h3 id="step-5-keep-the-terminal-open">Step 5: Keep the Terminal Open<a class="headerlink" href="#step-5-keep-the-terminal-open" title="Permanent link">#</a></h3>
@@ -2623,6 +2631,8 @@ the Firefox browser inside your VNC session.</li>
 <h2 id="ending-your-session">Ending Your Session<a class="headerlink" href="#ending-your-session" title="Permanent link">#</a></h2>
 <p>When you are done working, return to the MATE Terminal and press <strong>Ctrl+C</strong> to 
 cancel your job and release the allocated resources.</p>
+
+
 
 
 
@@ -2752,7 +2762,7 @@ cancel your job and release the allocated resources.</p>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -2760,10 +2770,15 @@ cancel your job and release the allocated resources.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "navigation.tabs", "navigation.indexes", "toc.follow", "content.code.copy", "content.action.view", "navigation.instant"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.tabs.link","navigation.tabs","navigation.indexes","toc.follow","content.code.copy","content.action.view","navigation.instant"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
     
   </body>
