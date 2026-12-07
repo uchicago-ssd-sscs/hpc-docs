@@ -13,6 +13,9 @@ Resolution strategy:
 import posixpath
 import re
 import sys
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -27,6 +30,8 @@ BOLD = "\033[1m"
 
 # ─── Config ──────────────────────────────────────────────────
 REQUEST_TIMEOUT = 10
+MAX_RATE_LIMIT_ATTEMPTS = 3
+MAX_RETRY_WAIT = 30
 HEADERS = {"User-Agent": "SSCS-LinkChecker/1.0"}
 
 
@@ -215,31 +220,52 @@ def resolve_internal_link(
         return False, f"Could not resolve page: {resolved}"
 
 
-def check_external_link(url):
-    """
-    Perform an HTTP GET request to check if an external URL is reachable.
+def retry_delay(response, attempt):
+    """Return the backoff delay, respecting Retry-After when supplied."""
+    delay = 2 ** attempt
+    retry_after = response.headers.get("Retry-After")
+    if retry_after:
+        try:
+            seconds = int(retry_after)
+        except ValueError:
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                seconds = (retry_at - datetime.now(timezone.utc)).total_seconds()
+            except (ValueError, TypeError, OverflowError):
+                seconds = 0
+        delay = max(delay, seconds)
+    return delay
 
-    Returns a (status, message) tuple where status is one of:
-    - 'ok'       : URL is reachable and returns 200 with no redirects
-    - 'redirect' : URL is reachable but redirects to a different URL (3xx)
-    - 'broken'   : URL returns a non-200 HTTP status code
-    - 'error'    : Request failed due to network error, timeout, etc.
-    """
+
+def check_external_link(url):
+    """Return ok, redirect, rate_limited, broken, or error for an external URL."""
     try:
-        response = requests.get(
-            url,
-            timeout=REQUEST_TIMEOUT,
-            headers=HEADERS,
-            allow_redirects=True,
-        )
-        if response.status_code == 200:
-            if response.history:
-                return (
-                    "redirect",
-                    f"Redirects to {response.url} [{response.status_code}]",
-                )
-            return "ok", f"{response.status_code}"
-        return "broken", f"HTTP {response.status_code}"
+        for attempt in range(MAX_RATE_LIMIT_ATTEMPTS):
+            response = requests.get(
+                url,
+                timeout=REQUEST_TIMEOUT,
+                headers=HEADERS,
+                allow_redirects=True,
+            )
+            if response.status_code == 429:
+                if attempt == MAX_RATE_LIMIT_ATTEMPTS - 1:
+                    return "rate_limited", "HTTP 429: retry limit reached"
+                delay = retry_delay(response, attempt)
+                if delay > MAX_RETRY_WAIT:
+                    return "rate_limited", "HTTP 429: Retry-After exceeds wait limit"
+                print(f"    HTTP 429: retrying {url} in {delay:.1f}s")
+                time.sleep(delay)
+                continue
+            if response.status_code == 200:
+                if response.history:
+                    return (
+                        "redirect",
+                        f"Redirects to {response.url} [{response.status_code}]",
+                    )
+                return "ok", f"{response.status_code}"
+            return "broken", f"HTTP {response.status_code}"
     except requests.exceptions.ConnectionError:
         return "error", "Connection error"
     except requests.exceptions.Timeout:
@@ -254,7 +280,8 @@ def print_summary(results):
     broken = results["broken"]
     redirects = results["redirects"]
     errors = results["errors"]
-    ok_count = total_links - len(broken) - len(redirects) - len(errors)
+    rate_limited = results["rate_limited"]
+    ok_count = total_links - len(broken) - len(redirects) - len(errors) - len(rate_limited)
 
     print(f"\n{'─' * 60}")
     print(f"{BOLD}Link Check Summary{RESET}")
@@ -263,6 +290,7 @@ def print_summary(results):
     print(f"  Links checked  : {total_links}")
     print(f"  {GREEN}OK{RESET}           : {ok_count}")
     print(f"  {YELLOW}Redirects{RESET}    : {len(redirects)}")
+    print(f"  {YELLOW}Rate limited{RESET} : {len(rate_limited)}")
     print(f"  {RED}Broken{RESET}        : {len(broken)}")
     print(f"  {RED}Errors{RESET}        : {len(errors)}")
     print(f"{'─' * 60}")
@@ -270,6 +298,14 @@ def print_summary(results):
     if redirects:
         print(f"\n{YELLOW}{BOLD}Redirects:{RESET}")
         for r in redirects:
+            print(f"  [EXTERNAL] {CYAN}{r['file']}{RESET}")
+            print(f"    Text : {r['text']}")
+            print(f"    Link : {r['url']}")
+            print(f"    Info : {r['message']}\n")
+
+    if rate_limited:
+        print(f"\n{YELLOW}{BOLD}Rate limited (unverified):{RESET}")
+        for r in rate_limited:
             print(f"  [EXTERNAL] {CYAN}{r['file']}{RESET}")
             print(f"    Text : {r['text']}")
             print(f"    Link : {r['url']}")
@@ -284,7 +320,10 @@ def print_summary(results):
             print(f"    Info : {b['message']}\n")
 
     if not broken and not errors:
-        print(f"\n{GREEN}{BOLD}All links are valid!{RESET}\n")
+        if rate_limited:
+            print(f"\n{YELLOW}{BOLD}No broken links found; some external links remain unverified.{RESET}\n")
+        else:
+            print(f"\n{GREEN}{BOLD}All links are valid!{RESET}\n")
 
 
 def main():
@@ -300,6 +339,7 @@ def main():
         "total_links": 0,
         "broken": [],
         "redirects": [],
+        "rate_limited": [],
         "errors": [],
     }
 
@@ -321,8 +361,8 @@ def main():
             # ── External links ────────────────────────────────────────────────
             if url.startswith("http://") or url.startswith("https://"):
                 status, message = check_external_link(url)
-                if status == "redirect":
-                    results["redirects"].append(
+                if status in ("redirect", "rate_limited"):
+                    results["redirects" if status == "redirect" else "rate_limited"].append(
                         {
                             "type": "external",
                             "file": str(relative_file),
