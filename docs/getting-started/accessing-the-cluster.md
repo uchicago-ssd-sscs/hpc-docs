@@ -15,7 +15,7 @@ The examples below cover all available login nodes. Select the tab for your assi
 === "Acropolis"
 
     ```bash linenums="1"
-    ssh username@sscs-acropolis2.ssd.uchicago.edu
+    ssh username@acropolis.uchicago.edu
     ```
 
 === "Athens"
