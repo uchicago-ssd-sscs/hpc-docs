@@ -60,7 +60,7 @@ After connecting to the cVPN:
     > `cronus.uchicago.edu:5999`
 
     > **For Acropolis:**
-    > `acropolis-sscs2.uchicago.edu:5999`
+    > `acropolis.uchicago.edu:5999`
 
     > **For Athens:**
     > `athens.uchicago.edu:5999`
