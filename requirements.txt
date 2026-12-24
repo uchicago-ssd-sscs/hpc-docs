@@ -42,7 +42,7 @@ tzdata==2026.6
     # via python-dateutil
 urllib3==2.8.0
     # via requests
-zensical==0.1.5
+zensical==0.1.7
     # via -r requirements.in
-zensical-ui==0.0.44
+zensical-ui==0.0.46
     # via zensical
